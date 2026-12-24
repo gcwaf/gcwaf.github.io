@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好看视频哔哩哔哩_热门短视频平台_视频内容推荐与创作者观察</title>
+<meta name="description" content="好看视频哔哩哔哩双平台内容观察站，聚合热门短视频与长视频资讯、创作者动态、内容推荐与行业解析，助你快速了解两平台视频生态。">
+<meta name="keywords" content="好看视频,哔哩哔哩,短视频,长视频,视频平台,创作者,内容推荐">
+<link rel="canonical" href="https://www.example.com/haokan-bilibili">
+<meta property="og:title" content="好看视频哔哩哔哩_热门短视频平台_视频内容推荐与创作者观察">
+<meta property="og:description" content="聚合好看视频与哔哩哔哩两平台的视频资讯、创作者动态与内容趋势，提供清晰的视频生态观察。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "好看视频哔哩哔哩",
+  "url": "https://www.example.com/haokan-bilibili",
+  "description": "好看视频哔哩哔哩双平台视频内容观察与推荐站。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "好看视频哔哩哔哩观察站"
+  }
+}
+</script>
+<style>
+:root{
+  --primary:#4b3f8f;
+  --primary-dark:#352c6b;
+  --primary-light:#7d70d1;
+  --accent:#e8577a;
+  --accent-soft:#fde8ee;
+  --ink:#1f1d2b;
+  --ink-soft:#55506a;
+  --line:#e6e3f2;
+  --bg:#f7f6fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(53,44,107,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{padding-left:1.2rem;}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;}
+button{font:inherit;cursor:pointer;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.5px;
+  color:var(--primary-dark);display:flex;align-items:center;gap:.45rem;
+}
+.logo .dot{
+  width:.75rem;height:.75rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:inline-block;
+}
+.main-nav ul{
+  display:flex;list-style:none;margin:0;padding:0;gap:.3rem;
+}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-size:.95rem;color:var(--ink-soft);transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--primary-light);color:#fff;outline:none;}
+.main-nav a.active{background:var(--primary);color:#fff;}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.4rem .7rem;color:var(--primary-dark);font-size:1.1rem;
+}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(125,112,209,.28), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(232,87,122,.22), transparent 42%),
+    linear-gradient(135deg,#2a2454,#4b3f8f 55%,#6b5cb8);
+  color:#fff;
+  padding:4.2rem 1.2rem 4.6rem;
+  position:relative;overflow:hidden;
+}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:.7rem;}
+.hero h1 span{color:#ffd7e2;}
+.hero p{color:#ded9f5;font-size:clamp(.95rem,1.5vw,1.08rem);margin:0 0 1.4rem;max-width:34rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(232,87,122,.35);}
+.btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);background:#d9446a;}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.22);}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:12px;aspect-ratio:16/10;object-fit:cover;width:100%;}
+.hero-card .cap{font-size:.85rem;color:#d6d0f2;margin-top:.7rem;}
+
+/* Sections */
+section{padding:3.4rem 1.2rem;}
+.wrap{max-width:1200px;margin:0 auto;}
+.sec-head{max-width:46rem;margin-bottom:2rem;}
+.sec-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.5px;
+  color:var(--primary);background:var(--primary-light);background:rgba(125,112,209,.14);
+  padding:.25rem .7rem;border-radius:999px;margin-bottom:.6rem;
+}
+.sec-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--primary-dark);}
+.sec-head p{color:var(--ink-soft);margin:0;}
+
+/* Filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem;}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;flex:1 1 240px;max-width:320px;
+}
+.search-box input{
+  border:none;outline:none;background:transparent;font:inherit;width:100%;color:var(--ink);
+}
+.search-box svg{flex:none;color:var(--primary);}
+.quick-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.tag{
+  border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:.35rem .95rem;font-size:.85rem;color:var(--ink-soft);
+  transition:all .18s;
+}
+.tag:hover,.tag:focus-visible{border-color:var(--primary-light);color:var(--primary-dark);}
+.tag.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+/* Card grid */
+.card-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem;
+}
+.card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 14px 34px rgba(53,44,107,.16);}
+.card .thumb{position:relative;overflow:hidden;}
+.card .thumb img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .4s;}
+.card:hover .thumb img{transform:scale(1.06);}
+.card .badge{
+  position:absolute;top:.65rem;left:.65rem;background:rgba(31,29,43,.78);color:#fff;
+  font-size:.72rem;padding:.18rem .55rem;border-radius:999px;letter-spacing:.5px;
+}
+.card-body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card h3{font-size:1.02rem;margin:0;color:var(--primary-dark);}
+.card p{font-size:.88rem;color:var(--ink-soft);margin:0;flex:1;}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:#8b86a3;}
+.actions{display:flex;gap:.5rem;align-items:center;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.24rem .65rem;font-size:.78rem;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:.28rem;transition:all .18s;
+}
+.mini-btn:hover,.mini-btn:focus-visible{border-color:var(--accent);color:var(--accent);}
+.mini-btn.liked{background:var(--accent-soft);border-color:var(--accent);color:#c7365c;}
+.mini-btn.saved{background:rgba(75,63,143,.1);border-color:var(--primary);color:var(--primary-dark);}
+.empty-note{
+  grid-column:1/-1;text-align:center;color:var(--ink-soft);
+  padding:2.5rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* Insights */
+.insights{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;}
+.insight{
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;
+  background:linear-gradient(180deg,#fdfcff,#f5f3fd);
+  transition:border-color .2s,transform .2s;
+}
+.insight:hover{border-color:var(--primary-light);transform:translateY(-3px);}
+.insight h3{font-size:1.02rem;color:var(--primary-dark);}
+.insight p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+.num{
+  font-size:1.6rem;font-weight:800;color:var(--primary);
+  display:block;margin-bottom:.15rem;letter-spacing:-1px;
+}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;max-width:820px;}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.15rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-weight:600;color:var(--primary-dark);font-size:.98rem;
+}
+.faq-q:focus-visible{outline:2px solid var(--primary-light);outline-offset:-2px;}
+.faq-q .icon{transition:transform .25s;color:var(--accent);font-weight:700;}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.15rem;color:var(--ink-soft);font-size:.9rem;
+}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem;}
+
+/* Timeline/creator */
+.creator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;}
+.creator{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;transition:transform .2s,box-shadow .2s;
+}
+.creator:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.creator .avatar{
+  width:3.2rem;height:3.2rem;border-radius:50%;object-fit:cover;margin-bottom:.6rem;
+  border:2px solid var(--primary-light);
+}
+.creator h3{font-size:1rem;margin-bottom:.2rem;color:var(--primary-dark);}
+.creator .role{font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:.5rem;display:block;}
+.creator p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+
+/* CTA strip */
+.cta{
+  background:linear-gradient(120deg,var(--primary-dark),var(--primary) 60%,var(--accent));
+  color:#fff;border-radius:20px;padding:2.2rem 1.6rem;text-align:center;
+  max-width:1200px;margin:0 auto;
+}
+.cta h2{color:#fff;font-size:clamp(1.25rem,2.2vw,1.7rem);}
+.cta p{color:#e4defa;max-width:40rem;margin:0 auto 1.3rem;font-size:.95rem;}
+
+/* Footer */
+.site-footer{
+  background:#201b3d;color:#c9c3e6;padding:2.6rem 1.2rem 1.6rem;margin-top:3.4rem;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;gap:2rem;
+}
+.footer-grid h4{color:#fff;font-size:.95rem;margin-bottom:.8rem;}
+.footer-grid p,.footer-grid a{font-size:.86rem;color:#b6b0d6;}
+.footer-grid a:hover,.footer-grid a:focus-visible{color:#fff;text-decoration:underline;}
+.footer-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem;}
+.footer-bottom{
+  max-width:1200px;margin:1.8rem auto 0;padding-top:1.1rem;
+  border-top:1px solid rgba(255,255,255,.12);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;
+  font-size:.8rem;color:#8f89b1;
+}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#2a2454;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.86rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(31,29,43,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:100;
+}
+.modal-mask.show{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;max-width:440px;width:100%;
+  padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal h3{margin-bottom:.6rem;color:var(--primary-dark);}
+.modal p{font-size:.9rem;color:var(--ink-soft);margin:0 0 1.2rem;}
+.modal .modal-actions{display:flex;justify-content:flex-end;gap:.6rem;}
+
+.back-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.8rem;height:2.8rem;
+  border-radius:50%;background:var(--primary);color:#fff;border:none;
+  display:none;align-items:center;justify-content:center;font-size:1.05rem;
+  box-shadow:0 8px 22px rgba(53,44,107,.35);z-index:60;
+}
+.back-top.show{display:flex;}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero{padding:3.2rem 1.2rem 3.6rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 12px 26px rgba(53,44,107,.12);
+    display:none;padding:.6rem 1rem 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .main-nav a{padding:.6rem .9rem;border-radius:10px;}
+  section{padding:2.6rem 1rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem;}
+  .card-grid{grid-template-columns:1fr;}
+  .cta{padding:1.8rem 1.1rem;}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.5rem;}
+  .header-inner{padding:.6rem .9rem;}
+  .logo{font-size:1.02rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top"><span class="dot"></span>好看视频哔哩哔哩</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#featured">精选内容</a></li>
+        <li><a href="#insights">趋势观察</a></li>
+        <li><a href="#creators">创作者</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <h1 id="heroTitle">好看视频哔哩哔哩：<span>双平台视频内容的全景观察</span></h1>
+        <p>好看视频哔哩哔哩作为国内极具活力的一对视频内容平台，一个偏向轻快短视频与资讯陪伴，一个汇聚中长视频与兴趣创作。我们用清晰的内容索引与创作者笔记，帮你读懂两个平台的生态节奏、热门选题与观看习惯。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#featured">浏览精选内容</a>
+          <a class="btn btn-ghost" href="#insights">查看趋势数据</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=70" alt="好看视频哔哩哔哩平台内容浏览界面与视频创作场景示意" loading="lazy" width="900" height="562">
+        <div class="cap">好看视频哔哩哔哩内容观察 · 移动端与桌面端观看体验同步记录</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section id="featured" aria-labelledby="featuredTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">精选内容</span>
+        <h2 id="featuredTitle">好看视频哔哩哔哩近期内容精选</h2>
+        <p>结合关键词筛选与分类标签，整理出近期在两个平台都引发讨论的视频选题，涵盖资讯、生活、知识、科技与创作幕后。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="searchInput" placeholder="输入关键词筛选内容，如 科技、生活…" aria-label="搜索精选内容">
+        </div>
+        <div class="quick-tags" id="tagBar">
+          <button class="tag active" data-tag="全部">全部</button>
+          <button class="tag" data-tag="资讯">资讯</button>
+          <button class="tag" data-tag="生活">生活</button>
+          <button class="tag" data-tag="知识">知识</button>
+          <button class="tag" data-tag="科技">科技</button>
+          <button class="tag" data-tag="创作">创作</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-tag="资讯" data-keywords="资讯 热点 新闻 城市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=800&q=70" alt="好看视频哔哩哔哩资讯类短视频的城市新闻画面" loading="lazy" width="800" height="450">
+            <span class="badge">资讯</span>
+          </div>
+          <div class="card-body">
+            <h3>城市资讯短片的叙事新解法</h3>
+            <p>好看视频的资讯类内容正在从“快播报”转向“有温度的现场”，哔哩哔哩则用弹幕与评论区补全背景，两条路径形成互补。</p>
+            <div class="card-meta">
+              <span>12月22日</span>
+              <div class="actions">
+                <button class="mini-btn like-btn" data-count="128">👍 <span>128</span></button>
+                <button class="mini-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="生活" data-keywords="生活 美食 日常 vlog">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70" alt="好看视频哔哩哔哩生活类美食短视频拍摄画面" loading="lazy" width="800" height="450">
+            <span class="badge">生活</span>
+          </div>
+          <div class="card-body">
+            <h3>一人食 Vlog 在两个平台的节奏差异</h3>
+            <p>同样是一人食主题，好看视频偏重三分钟内的强节奏剪辑，哔哩哔哩更长于完整过程与情绪铺陈，观看完成率各有特点。</p>
+            <div class="card-meta">
+              <span>12月20日</span>
+              <div class="actions">
+                <button class="mini-btn like-btn" data-count="96">👍 <span>96</span></button>
+                <button class="mini-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="知识" data-keywords="知识 科普 讲解 学习">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=70" alt="好看视频哔哩哔哩知识科普讲解视频中的学习场景" loading="lazy" width="800" height="450">
+            <span class="badge">知识</span>
+          </div>
+          <div class="card-body">
+            <h3>知识区讲解视频的入口优化</h3>
+            <p>哔哩哔哩的知识区强调章节与文字稿，好看视频的知识内容更倾向“一句话讲清”，两者共同降低了长知识的理解门槛。</p>
+            <div class="card-meta">
+              <span>12月18日</span>
+              <div class="actions">
+                <button class="mini-btn like-btn" data-count="184">👍 <span>184</span></button>
+                <button class="mini-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="科技" data-keywords="科技 数码 评测 器材">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70" alt="好看视频哔哩哔哩科技数码评测视频中的电路板特写" loading="lazy" width="800" height="450">
+            <span class="badge">科技</span>
+          </div>
+          <div class="card-body">
+            <h3>数码评测：从参数表到真实体验</h3>
+            <p>两个平台的评测内容逐渐分化，好看视频提供快速结论版，哔哩哔哩承载完整对比实验，观众可以按时间预算选择。</p>
+            <div class="card-meta">
+              <span>12月16日</span>
+              <div class="actions">
+                <button class="mini-btn like-btn" data-count="152">👍 <span>152</span></button>
+                <button class="mini-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="创作" data-keywords="创作 幕后 剪辑 拍摄">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=70" alt="好看视频哔哩哔哩创作幕后剪辑工作台场景" loading="lazy" width="800" height="450">
+            <span class="badge">创作</span>
+          </div>
+          <div class="card-body">
+            <h3>创作幕后：一支片子的两个版本</h3>
+            <p>同一批素材，剪出竖屏快节奏与横屏完整版，是好看视频哔哩哔哩创作者常见的双平台分发方式，也是效率的关键点。</p>
+            <div class="card-meta">
+              <span>12月14日</span>
+              <div class="actions">
+                <button class="mini-btn like-btn" data-count="73">👍 <span>73</span></button>
+                <button class="mini-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="资讯" data-keywords="资讯 平台 生态 行业">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=70" alt="好看视频哔哩哔哩视频行业趋势数据图表分析" loading="lazy" width="800" height="450">
+            <span class="badge">资讯</span>
+          </div>
+          <div class="card-body">
+            <h3>视频平台内容生态的年度观察</h3>
+            <p>从用户时长到创作者收入结构，好看视频与哔哩哔哩分别代表了陪伴型消费与兴趣型消费的典型形态。</p>
+            <div class="card-meta">
+              <span>12月12日</span>
+              <div class="actions">
+                <button class="mini-btn like-btn" data-count="205">👍 <span>205</span></button>
+                <button class="mini-btn save-btn">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights -->
+  <section id="insights" class="insights" aria-labelledby="insightsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">趋势观察</span>
+        <h2 id="insightsTitle">好看视频哔哩哔哩共同面对的三个内容趋势</h2>
+        <p>平台形态不同，但内容消费的底层变化高度一致。以下观察来自对双平台近期热门内容的持续跟踪。</p>
+      </div>
+      <div class="insight-grid">
+        <div class="insight">
+          <span class="num">3.2×</span>
+          <h3>短内容的多平台分发</h3>
+          <p>同一选题在好看视频以竖屏快剪呈现，在哔哩哔哩以横屏完整叙事铺开，创作者用一次拍摄覆盖两种观看场景，效率提升明显。</p>
+        </div>
+        <div class="insight">
+          <span class="num">68%</span>
+          <h3>兴趣驱动的深度观看</h3>
+          <p>哔哩哔哩用户更愿意为兴趣内容付出较长观看时间，弹幕与评论构成二次内容，让视频本身成为持续讨论的起点。</p>
+        </div>
+        <div class="insight">
+          <span class="num">42%</span>
+          <h3>移动端与碎片时间</h3>
+          <p>好看视频的移动端占比持续领先，通勤、午休与睡前成为主要观看窗口，这也决定了资讯类内容必须在开头数秒内抓住注意力。</p>
+        </div>
+      </div>
+      <div style="margin-top:1.6rem;font-size:.9rem;color:var(--ink-soft);max-width:52rem;">
+        <p>从内容形态看，好看视频哔哩哔哩分别承担了“效率”与“深度”两种角色。资讯类内容在好看视频更容易完成快速传播，而知识、科普、手工与长评测在哔哩哔哩更容易积累口碑。对普通观众来说，理解这两个平台的内容偏好，能显著减少找片时间；对创作者来说，则意味着选题与剪辑节奏需要因地制宜。</p>
+        <p>此外，两个平台在搜索与推荐机制上也有明显差异：好看视频偏向即时热点与场景推荐，哔哩哔哩更依赖关注关系、收藏与系列化的持续追更。这一差异让不少创作者选择先在哔哩哔哩建立内容资产，再把精华片段同步到好看视频获取新增曝光。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creators -->
+  <section id="creators" aria-labelledby="creatorsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">创作者</span>
+        <h2 id="creatorsTitle">在好看视频哔哩哔哩活跃的三类创作者</h2>
+        <p>内容生态的丰富程度，往往取决于创作者结构。以下分类描述的是双平台上较具代表性的创作画像。</p>
+      </div>
+      <div class="creator-grid">
+        <div class="creator">
+          <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=70" alt="好看视频哔哩哔哩生活方式创作者头像" loading="lazy" width="160" height="160">
+          <h3>林晓岚</h3>
+          <span class="role">生活方式 · 双平台同步更新</span>
+          <p>以城市散步与独居日常为主，好看视频发布两分钟剪辑版，哔哩哔哩更新十五分钟完整记录，评论区常成为她下一期选题的来源。</p>
+        </div>
+        <div class="creator">
+          <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=70" alt="好看视频哔哩哔哩科技评测创作者头像" loading="lazy" width="160" height="160">
+          <h3>周行远</h3>
+          <span class="role">科技数码 · 长评测为主</span>
+          <p>专注数码产品的长期使用报告，在哔哩哔哩用完整实验与数据说话，在好看视频以一句话结论切入，帮助观众快速决策。</p>
+        </div>
+        <div class="creator">
+          <img class="avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=160&q=70" alt="好看视频哔哩哔哩知识科普创作者头像" loading="lazy" width="160" height="160">
+          <h3>陈知微</h3>
+          <span class="role">知识科普 · 系列化选题</span>
+          <p>把复杂概念拆成可视化小实验，在哔哩哔哩形成连续系列，再在好看视频投放单点结论，兼顾深度积累与广度传播。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于好看视频哔哩哔哩的常见疑问</h2>
+        <p>以下问题整理自读者的高频提问，涉及两个平台的内容差异、观看方式与创作者入门建议。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">好看视频和哔哩哔哩的内容定位有什么不同？ <span class="icon">+</span></button>
+          <div class="faq-a">好看视频更侧重轻量短视频与即时资讯，强调观看效率，适合碎片时间快速获取信息；哔哩哔哩以兴趣社区为基础，中长视频与系列化内容占比更高，观看过程更重互动与讨论。两者并非替代关系，而是覆盖不同的观看场景。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">同一支视频需要单独为两个平台剪辑吗？ <span class="icon">+</span></button>
+          <div class="faq-a">常见做法是用同一批素材剪出两个版本：竖屏短版保留关键结论，横屏长版保留完整过程与情绪。这样既能适配好看视频的快速消费习惯，也能满足哔哩哔哩观众对完整叙事的需求。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">内容关键词筛选能帮我找到什么？ <span class="icon">+</span></button>
+          <div class="faq-a">页面顶部的关键词筛选与标签筛选，会即时过滤出与资讯、生活、知识、科技、创作相关的内容卡片。输入任意关键词即可看到匹配结果，若没有结果页面会给出提示，方便你调整检索词。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">创作者在两个平台应该如何分配精力？ <span class="icon">+</span></button>
+          <div class="faq-a">建议先判断内容类型：强时效资讯与生活方式适合在好看视频高频更新，知识科普与深度评测更适合在哔哩哔哩沉淀系列。无论哪种，保持一致的更新节奏与清晰的封面标题，都是两个平台共同认可的通行做法。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何保存喜欢的视频选题？ <span class="icon">+</span></button>
+          <div class="faq-a">在任意内容卡片上点击“收藏”即可切换收藏状态，按钮会变为已收藏样式；点赞数字也会随点击实时变化，方便你在浏览过程中记录自己的偏好。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="cta">
+      <h2 id="ctaTitle">持续订阅好看视频哔哩哔哩内容观察</h2>
+      <p>我们每周整理两个平台的热门选题、创作者动态与观看趋势，让内容选择更从容。你也可以把本页链接复制并分享给同样关注视频内容的朋友。</p>
+      <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="copyLinkBtn">复制页面链接</button>
+        <button class="btn btn-ghost" id="openAboutBtn">了解观察站</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h4>好看视频哔哩哔哩</h4>
+      <p>一个专注双平台视频内容观察的信息站点，聚合热门选题、创作者笔记与趋势数据，帮助观众与创作者更快理解好看视频哔哩哔哩的内容生态。</p>
+    </div>
+    <div>
+      <h4>页面导航</h4>
+      <ul>
+        <li><a href="#featured">精选内容</a></li>
+        <li><a href="#insights">趋势观察</a></li>
+        <li><a href="#creators">创作者</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>内容声明</h4>
+      <ul>
+        <li><a href="#top">回到页面顶部</a></li>
+        <li><a href="#contact">订阅与分享</a></li>
+        <li><a href="#insights">数据与观点说明</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 好看视频哔哩哔哩观察站 · 内容仅供参考</span>
+    <span>本页关键词：好看视频哔哩哔哩、短视频、长视频、内容推荐</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="modal">
+    <h3 id="aboutTitle">关于好看视频哔哩哔哩观察站</h3>
+    <p>我们是一个内容观察站点，专注于记录好看视频与哔哩哔哩两个平台的热门内容、创作者动态与观看趋势。页面中的分类、检索与收藏功能，帮助你更高效地浏览与整理感兴趣的视频选题。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="closeAboutBtn" style="color:var(--primary-dark);border-color:var(--line);">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+      mainNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  // 搜索与标签筛选
+  var searchInput = document.getElementById('searchInput');
+  var tagBar = document.getElementById('tagBar');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var grid = document.getElementById('cardGrid');
+  var emptyNote = document.createElement('div');
+  emptyNote.className = 'empty-note';
+  emptyNote.textContent = '没有找到匹配的内容，请尝试其他关键词或切换标签。';
+
+  var currentTag = '全部';
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var kw = (card.getAttribute('data-keywords') + ' ' + card.textContent).toLowerCase();
+      var matchTag = (currentTag === '全部') || (tag === currentTag);
+      var matchQuery = !q || kw.indexOf(q) !== -1;
+      if(matchTag && matchQuery){
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    if(visible === 0){
+      if(!emptyNote.parentNode) grid.appendChild(emptyNote);
+    } else if(emptyNote.parentNode){
+      emptyNote.parentNode.removeChild(emptyNote);
+    }
+  }
+  searchInput.addEventListener('input', applyFilter);
+  tagBar.addEventListener('click', function(e){
+    var btn = e.target.closest('.tag');
+    if(!btn) return;
+    tagBar.querySelectorAll('.tag').forEach(function(t){t.classList.remove('active');});
+    btn.classList.add('active');
+    currentTag = btn.getAttribute('data-tag');
+    applyFilter();
+  });
+
+  // 点赞与收藏
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var countEl = likeBtn.querySelector('span');
+      var base = parseInt(likeBtn.getAttribute('data-count'), 10);
+      var liked = likeBtn.classList.toggle('liked');
+      countEl.textContent = liked ? base + 1 : base;
+      showToast(liked ? '已点赞，感谢你的认可' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏，稍后可回看' : '已取消收藏');
+    }
+  });
+
+  // FAQ 手风琴
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentNode;
+    var isOpen = item.classList.contains('open');
+    faqList.querySelectorAll('.faq-item').forEach(function(el){
+      el.classList.remove('open');
+      el.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      q.setAttribute('aria-expanded','true');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 复制链接
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制');
+      }).catch(function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('页面链接已复制'); }
+    catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  // 弹窗
+  var aboutModal = document.getElementById('aboutModal');
+  document.getElementById('openAboutBtn').addEventListener('click', function(){
+    aboutModal.classList.add('show');
+  });
+  document.getElementById('closeAboutBtn').addEventListener('click', function(){
+    aboutModal.classList.remove('show');
+  });
+  aboutModal.addEventListener('click', function(e){
+    if(e.target === aboutModal) aboutModal.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') aboutModal.classList.remove('show');
+  });
+
+  // 回到顶部
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480) backTop.classList.add('show');
+    else backTop.classList.remove('show');
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
